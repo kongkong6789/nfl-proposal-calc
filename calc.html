@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html data-page-node-id="iggY8MIRQV8DRbySfgmEi9" lang="zh-CN">
+<head data-page-node-id="JLcxsoUQTNddSFRZ8thN6r">
+<script data-page-node-id="lDJBLXm4qyLOgng0PBBI8S" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="633g9jInTM4zwxIgtLaHMu" charset="UTF-8">
+<meta data-page-node-id="XXKKmMo8d6WblPLofo87Xx" content="width=device-width, initial-scale=1.0" name="viewport">
+<meta data-page-node-id="plIjfIgsDjXhxibJqHxO3O" content="noindex, nofollow" name="robots">
+<title data-page-node-id="YtSUv1i6gpm1aFp7nZxdCm" data-pnid-children="OT5n6GJHKPRO7KNHWwX9f3">报价测算器｜良策 AI</title>
+<style data-page-node-id="NK0r6NkMPwAXdPDnHZOPvb" data-pnid-children="knqk61Vx6g5jzkTvY3asgR">
+:root{
+  --ink:#182f4c;--ink2:#3d5169;--ink3:#8a97ab;--line:#e2e8f2;--line2:#eef2f9;
+  --bg:#f2f5fa;--accent:#152b49;--accent2:#2f5488;--gold:#b8860b;--goldbg:#fdf6e7;
+  --ok:#1a7f4e;--okbg:#eaf6f0;--bad:#c0392b;--badbg:#fbeeec;--warn:#9a6d00;--warnbg:#fdf6e7;--info:#1f4e8c;--infobg:#eef3fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);line-height:1.65;
+  background:var(--bg);
+  background-image:radial-gradient(1100px 520px at 85% -8%,#e3eaf6 0%,transparent 60%),radial-gradient(900px 420px at -10% 30%,#eef1f8 0%,transparent 55%);
+  -webkit-font-smoothing:antialiased}
+.shell{max-width:1120px;margin:0 auto;padding:28px 22px 70px}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(135deg,#12263f 0%,#1c3a63 55%,#2f5488 100%);color:#fff;border-radius:20px;
+  padding:28px 30px 26px;margin-bottom:22px;box-shadow:0 18px 44px rgba(18,38,70,.22);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(184,134,11,.28),transparent 65%)}
+.hero::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;
+  background:linear-gradient(90deg,var(--gold),rgba(184,134,11,.15),transparent)}
+.heroTop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.brand{font-weight:800;font-size:17px;letter-spacing:.02em}
+.brand span{font-weight:400;color:rgba(255,255,255,.72);font-size:13px}
+.heroActions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 15px;font-size:13px;color:var(--ink);cursor:pointer;
+  transition:box-shadow .15s,transform .15s;font-family:inherit}
+.btn:hover{box-shadow:0 6px 18px rgba(18,38,70,.16);transform:translateY(-1px)}
+.btn.primary{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:600}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+h1{font-size:28px;font-weight:800;letter-spacing:.01em}
+.lead{color:rgba(255,255,255,.85);font-size:14px;margin:8px 0 16px;max-width:820px}
+.lead b{color:#ffd98a;font-weight:700}
+.heroMeta{display:flex;gap:8px;flex-wrap:wrap}
+.heroMeta span{font-size:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:4px 12px;color:rgba(255,255,255,.9)}
+
+/* ---------- 卡片骨架 ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;
+  box-shadow:0 8px 26px rgba(18,38,70,.06);transition:box-shadow .2s}
+.card:focus-within{box-shadow:0 12px 32px rgba(18,38,70,.11)}
+.card.wide{grid-column:1 / -1}
+.kicker{display:inline-block;font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:800;
+  background:rgba(21,43,73,.07);border:1px solid rgba(21,43,73,.14);border-radius:999px;padding:3px 11px}
+.card h2{font-size:17.5px;margin:10px 0 12px;font-weight:700}
+.card h3{font-size:13.5px;margin:16px 0 8px;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:8px}
+.card h3::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--gold)}
+
+/* ---------- 表单 ---------- */
+.row{display:flex;align-items:center;gap:10px;margin:9px 0;flex-wrap:wrap}
+.row label{flex:0 0 172px;font-size:13px;color:var(--ink2)}
+input[type=number],input[type=text],select{border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:14px;
+  width:126px;font-family:inherit;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(47,84,136,.15)}
+.hint{font-size:11.5px;color:var(--ink3)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:13px;cursor:pointer;
+  color:var(--ink2);background:#fafbfd;transition:all .15s}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;box-shadow:0 4px 14px rgba(21,43,73,.25)}
+
+/* ---------- 输出 pill ---------- */
+.out{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.out .pill{flex:1;min-width:150px;background:linear-gradient(180deg,#f8fafd,#f2f5fa);border:1px solid var(--line2);
+  border-radius:13px;padding:11px 13px}
+.pill .k{font-size:11.5px;color:var(--ink3)}
+.pill .v{font-size:19px;font-weight:800;color:var(--accent);margin-top:2px}
+.pill .v small{font-size:11px;font-weight:400;color:var(--ink3)}
+
+/* ---------- 子项表 ---------- */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--ink3);font-weight:700;font-size:11px;letter-spacing:.06em;padding:6px;border-bottom:2px solid var(--line)}
+td{padding:6px;border-bottom:1px solid var(--line2)}
+tbody tr:hover td{background:#f7f9fd}
+td input[type=number],td input[type=text]{width:100%;min-width:0;padding:5px 8px;font-size:13px}
+td select{width:100%;min-width:0;padding:4px 6px;font-size:12.5px}
+td.amtCell{font-weight:700;white-space:nowrap;text-align:right}
+td.amtCell.inc{color:var(--ink3);font-weight:400}
+tr.modSub td{background:linear-gradient(90deg,#fafbfe,#f4f7fb);font-weight:700;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
+tr.modSub td.mname{color:var(--ink)}
+tr.modSub td:first-child{border-left:3px solid var(--accent2)}
+tfoot td{border-bottom:none;border-top:2px solid var(--accent);color:var(--ink);font-weight:800;padding:10px 6px 0;font-size:14px;white-space:nowrap}
+tfoot td .h{font-weight:600;color:var(--ink3);font-size:11px;display:block}
+.del{border:none;background:none;color:#c2ccdb;cursor:pointer;font-size:16px;padding:2px 6px;transition:color .15s}
+.del:hover{color:var(--bad)}
+.linkrow{display:flex;align-items:center;gap:8px;margin:12px 0 2px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
+.linkrow input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+.linkrow label{cursor:pointer}
+
+/* ---------- RESULT ---------- */
+.result .big{background:linear-gradient(135deg,#12263f,#2f5488);color:#fff;border-radius:16px;padding:18px 20px;margin:10px 0;
+  box-shadow:0 12px 30px rgba(18,38,70,.22);position:relative;overflow:hidden}
+.result .big::after{content:"";position:absolute;right:-50px;top:-70px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,217,138,.25),transparent 65%)}
+.result .big .k{font-size:11.5px;letter-spacing:.12em;opacity:.78}
+.result .big .v{font-size:31px;font-weight:800;margin-top:3px}
+.result .big .v small{font-size:12.5px;font-weight:400;opacity:.85}
+.sub{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media(max-width:900px){.sub{grid-template-columns:1fr 1fr}}
+.sub .pill{background:linear-gradient(180deg,#f8fafd,#f2f5fa);border:1px solid var(--line2);border-radius:12px;padding:10px 12px}
+.archCard{border-left:4px solid var(--gold);background:linear-gradient(180deg,#fffdf8,#fff)}
+.archCard .out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:900px){.archCard .out{grid-template-columns:1fr}}
+.resultGrid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px}
+@media(max-width:1000px){.resultGrid{grid-template-columns:1fr}}
+.checks{margin-top:4px}
+.chip{display:flex;gap:8px;align-items:flex-start;border-radius:11px;padding:9px 12px;font-size:12.5px;margin:7px 0;line-height:1.55}
+.chip.ok{background:var(--okbg);color:var(--ok);border:1px solid #cfe8db}
+.chip.bad{background:var(--badbg);color:var(--bad);border:1px solid #f2d6d2}
+.chip.warn{background:var(--warnbg);color:var(--warn);border:1px solid #f0e2b8}
+.chip.info{background:var(--infobg);color:var(--info);border:1px solid #d5e2f5}
+
+.acc-block{margin:18px 0 6px;border:1px solid #e2e8f1;border-radius:14px;background:linear-gradient(135deg,#f7fafc,#fff);padding:16px 18px}
+.acc-top{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.acc-title{font-size:13px;color:#526781;font-weight:750;letter-spacing:.3px}
+.acc-big{font-size:32px;font-weight:900;color:#0f6e56;font-variant-numeric:tabular-nums;line-height:1}
+.acc-tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--okbg);color:var(--ok);font-weight:750;border:1px solid #cfe8db}
+.acc-tag.warn{background:var(--warnbg);color:var(--warn);border-color:#f0e2b8}
+.acc-tag.bad{background:var(--badbg);color:var(--bad);border-color:#f2d6d2}
+.acc-hint{font-size:12px;color:#7b8aa0}
+.acc-items{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px}
+.acc-item{background:#fff;border:1px solid #e9edf4;border-radius:10px;padding:9px 11px}
+.acc-item .k{font-size:11px;color:#7b8aa0;display:flex;justify-content:space-between;gap:6px}
+.acc-item .k b{color:#a8b4c5;font-weight:700}
+.acc-item .v{font-size:16px;font-weight:800;color:#1b3350;font-variant-numeric:tabular-nums;margin-top:2px}
+.acc-item .bar{height:4px;border-radius:2px;background:#eef2f8;margin-top:7px;overflow:hidden}
+.acc-item .bar i{display:block;height:100%;border-radius:2px;background:#0f6e56}
+.acc-formula{margin-top:12px;padding-top:10px;border-top:1px dashed #e2e8f1;font-size:11.5px;line-height:1.95;color:#5c6e85}
+.acc-formula .ft{font-weight:750;color:#1b3350}
+.acc-formula b{color:#1b3350;font-weight:700}
+@media(max-width:750px){.acc-items{grid-template-columns:repeat(2,1fr)}}
+
+.fxWrap{position:relative;display:inline-block;margin-left:8px;vertical-align:middle}
+.fxBtn{width:22px;height:22px;border-radius:50%;border:1.5px solid #b9c6d6;background:#fff;color:#526781;font-weight:900;font-size:13px;line-height:1;cursor:help;padding:0}
+.fxBtn:hover,.fxBtn:focus{border-color:#152b49;color:#152b49;outline:none}
+.fxPop{display:none;position:absolute;left:0;top:30px;z-index:60;width:min(600px,88vw);background:#fff;border:1px solid #dfe7f1;border-radius:14px;box-shadow:0 18px 44px rgba(18,38,70,.18);padding:14px 17px;font-size:12px;line-height:1.95;color:#44586f;text-align:left;font-weight:400;white-space:normal}
+.fxPop .fxHead{font-size:13px;font-weight:800;color:#152b49;margin-bottom:7px}
+.fxPop b{color:#152b49;font-weight:800}
+.fxPop.on,.fxWrap:hover .fxPop{display:block}
+.syncBadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);margin-right:2px;white-space:nowrap}
+.syncBadge i{width:6px;height:6px;border-radius:50%;background:#5dcaa5;display:inline-block}
+.syncBadge.off i{background:#f0c895}
+.foot{margin-top:22px;font-size:12px;color:var(--ink3);line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
+.foot b{color:var(--ink2)}
+@media print{.hero{background:#fff;color:#000;border:1px solid #ddd}.heroActions,.btn{display:none}.lead,.heroMeta span{color:#333}}
+</style>
+</head>
+<body data-page-node-id="vgBIY1YLVryYq7dJ5i5vZ2">
+<div data-page-node-id="jm9DFzpACmOuwD53Av25KJ" class="shell">
+
+  <header data-page-node-id="PvY7JiQ8Om7qbyClBsysEy" class="hero">
+    <div data-page-node-id="EWzjUNoRK8NnSsGpku7UOs" class="heroTop">
+      <div data-page-node-id="JQJ5WFPK3ysRtnYLFaqR1C" class="brand"><!--pnid:ZPRoIDId5RZykbk0L2T42X-->良策 AI <span data-page-node-id="oqJ6yAsLLEsFrgtzvoQoKf"><!--pnid:oCZdAkvwRPE242pzxwS46L-->／ 私域社群 AI 中控</span></div>
+      <div data-page-node-id="f5KcFIfZNUixHUwZXVT33K" class="heroActions">
+        <span data-page-node-id="JUhouIPP48NMxvBkK6xRAZ" class="syncBadge off" id="cloudBadge"><i data-page-node-id="hNSArB81MzfDzcSC8voqw8"></i><!--pnid:p2vepkbg0inI6CJd39BD0M-->连接中</span>
+        <button data-page-node-id="m6oGceQac4Cclmqc2sj8kq" class="btn" id="shareBtn"><!--pnid:l8R3gbY4ushvTpSPU9e1aD-->复制当前版本链接</button>
+        <button data-page-node-id="sKd9sWJPJwqIFiLaMHV4Xk" class="btn" id="presetBtn"><!--pnid:ydibEoEpKedDZ0v2EFJDuG-->重置为 17 条默认值</button>
+        <button data-page-node-id="PKzWNLh3WquAF5Z3cbfdBR" class="btn" id="resetBtn"><!--pnid:vjxgAYfrZlpVF1X0R6qwwf-->恢复默认</button>
+        <button data-page-node-id="vU0T7JxjVKw2CRbrtlVYvn" class="btn primary" onclick="window.print()"><!--pnid:I0Fj4xEUEYEA2tK9xJ2gxG-->打印</button>
+      </div>
+    </div>
+    <h1 data-page-node-id="vp60OqoIlVrjoFuwDXkUnk"><!--pnid:YnSE7LGUDt0OabEFaHIjLA-->养心殿融合方案 一期工程 · 报价测算器</h1>
+    <p data-page-node-id="OkqOGLYTJ1kOrJyyD0iUgY" class="lead"><!--pnid:bWh6ZAN1NGdZp7CaA8MApX-->核心公式：<b data-page-node-id="4DCu2DSWJyZeEJYkmdswIh"><!--pnid:HExAuMLtESVDMnobYz9nPo-->每条子项金额 = 人天数 × 对外单价 × 难度系数</b><!--pnid:VtZDKoEGBlO5ZDneg5U34a-->，总报价 = 计费子项之和 + 第三方代付（+ 差旅回收）。改任何数值，结果即时重算；公式溯源点结果旁 <b data-page-node-id="eccd7ZfCf1Qz9nwCSbA1zD"><!--pnid:AL7lSNWAaKefWvOC4vSTcj-->!</b><!--pnid:WWjhiw1jE4qYFWFDY8s4AW-->。</p>
+    <div data-page-node-id="YfbSmrqNeTKsGvxULDELcZ" class="heroMeta">
+      <span data-page-node-id="uYNd8FWbxI6QaOUu5wYucN"><!--pnid:leWsL1DR5IpW4ASns4qSVs-->22 条子项逐条测算</span><span data-page-node-id="u1DWVnYG9LbF4FrJyB5jLz"><!--pnid:GJrlpCuIVC4tgT9q1nkWzh-->三线校验 + 预算判断</span><span data-page-node-id="E21MhteHkJqF48X4ybcZQ7"><!--pnid:2L2vxxzMsu3rKwiQiQokQK-->报价 / 接受度 / 三线校验</span><span data-page-node-id="WQZe4wsJvQ3h3shzLTIVX8"><!--pnid:Mm5ugNfsS5UtTnB855SQgP-->改动自动保存本机</span>
+    </div>
+  </header>
+
+  <div data-page-node-id="OeVZ07TWakTO0DKu1jmIgi" class="grid">
+
+    <!--pnid:EhP6cFT8it0tvyHcBhjbDw--><!-- ④ 结果 -->
+    <section data-page-node-id="7spGE8g9G8XbkNLcF3VEvY" class="card result wide">
+      <span data-page-node-id="zv5GlaTVecjxVZeV6U3ZZV" class="kicker"><!--pnid:gEMcnPF4CaPZj3moxxNdJM-->RESULT</span>
+      <h2 data-page-node-id="DXfarB5piS4gJ8BPyaKSov"><!--pnid:olncURswp4KGkbaOWhOGT6-->测算结果<span data-page-node-id="KawETTado0kIxOGnuTMGh5" class="fxWrap"><button data-page-node-id="kYElchd0lA4cLM7QQa9Zht" aria-label="查看公式溯源" class="fxBtn" id="fxBtn" type="button"><!--pnid:LVedAS4JvsyZklGiqODIS4-->!</button>
+        <div data-page-node-id="YPjN7rSrkClzGiaELuA4IG" class="fxPop" id="fxPop">
+          <div data-page-node-id="7AbRzxKRUab8oxwt0471mC" class="fxHead"><!--pnid:oLeUeP1aSx3Ai45wHwkJVz-->测算口径与溯源公式</div>
+          <b data-page-node-id="VDpYOooDLkpOPvZbk2Sgtx"><!--pnid:dyUOHYbCtx9SJe6KEQLiwE-->① 内部日成本</b><!--pnid:rHt8pQh9vtiVTBbRCcJTSq--> = 月综合成本 ÷ 21.75（月薪 × (1+社保系数) × (1+管理分摊) ÷ 21.75）<br data-page-node-id="D9caAks7ZBtz43NcJFtURf">
+          <b data-page-node-id="Y5Ip8W333M5KbkcDsu8PWk"><!--pnid:0gzbD9Muuic3Sr7iMNzANC-->② 对外单价</b><!--pnid:NWdpFcLbbDzU2pUThMJLQY--> = 内部日成本 × 定价倍数；定价倍数 = 1 ÷ (1 − 目标毛利率)，两者互为表里，改任一端另一端自动跟随<br data-page-node-id="TU49AESXn05llGpfQ2nN2e">
+          <b data-page-node-id="8NkH0hFvOoavrd7h7spVl9"><!--pnid:2GGq2B8EDkPJwdOC6qhYx5-->③ 子项金额</b><!--pnid:mlKluTBkUVwpJSAMSENynZ--> = 人天 × 对外单价 × 难度 × 必要性；不计价子项的人天仍进内部成本<br data-page-node-id="nHLiR7awSS0J1V9rcxBXDy">
+          <b data-page-node-id="Lbu3n9Z1qMgsmG8eCW0UWi"><!--pnid:bfYspuwHcqAfkjMYpvOcKi-->④ 建议报价</b><!--pnid:6pEb55w1XG4dy4Z0pi8gCG--> = Σ 计费子项金额 + 差旅费 × 加成率；含第三方总价 = 建议报价 + 第三方代付<br data-page-node-id="iBbU1xBPYXi9SYWlMrhiNX">
+          <b data-page-node-id="dw5JSKyF7lgm0ji1Clym9U"><!--pnid:Bw1jdWUBxkQjpqHE2BnKjv-->⑤ 免费维护成本</b><!--pnid:0fygqcu34Vl4SXiXlRd8Ql--> = 维护期 ÷ 30 × 每月维护人天 × 内部日成本（进成本、不进报价）<br data-page-node-id="eKO4ci0S3wXcHvdh9XkokM">
+          <b data-page-node-id="IArEbba0OH1gTsYj2Yh4m3"><!--pnid:mzwXDXe1HdM0GE5xmZAvGj-->⑥ 差旅费</b><!--pnid:scRKngrto8ViH8t5JMe0HX--> = 往返交通 + 住宿 × 出差人天；加成率 = 建设报价 ÷ 建设成本<br data-page-node-id="7ijCQ36iWnlf3vWj6hrtIO">
+          <b data-page-node-id="R6VnoMOeuMlEZTdhXlcFT2"><!--pnid:zFIbulrtd8C0PLX8oc5Yj4-->⑦ 毛利率</b><!--pnid:KdcdbuU5GPnsZKjvA0bqeg--> = (报价 − 内部总成本) ÷ 报价；毛利 30% 底线价 = 内部总成本 ÷ 0.7<br data-page-node-id="xVOU8RV5hZCw84QOfrNl0u">
+          <b data-page-node-id="PxMDzFwIugExNIGDSJ3xv5"><!--pnid:Us3rChZVYCXUULYpHgFpNA-->⑧ 客户报价接受度</b><!--pnid:f7jxLzDU5LTYlyO6MOlB9T--> = 0.35 × 预算匹配 + 0.30 × 规模适配 + 0.20 × 价格竞争力 + 0.15 × 必要性支撑<br data-page-node-id="ItDzpEx5uCPuXMDc99Uhxc">
+          <span data-page-node-id="JAcptauwjse5Ye7D1LL7Tp" style="display:inline-block; padding-left:14px"><!--pnid:PzcA4tHSANADe5k1Dj7bbe-->· 预算匹配 = min(1, 客户预算 ÷ (含第三方总价 × 1.1))</span><br data-page-node-id="01KjdY9QrPHJuGn4AbzVz8">
+          <span data-page-node-id="S4dtegNUBNeLVce4NhLHMs" style="display:inline-block; padding-left:14px"><!--pnid:56mkFDI7AzgZBuYMbA1HY4-->· 规模适配 = max(15%, 1 − 0.22 × (总价占年营收% − 0.3))</span><br data-page-node-id="aJQNi1fZbMXoDpB53oy8gR">
+          <span data-page-node-id="pnWtuPpV8Do2QC8xrLR5vT" style="display:inline-block; padding-left:14px"><!--pnid:806axrjqUes8r0WDEtNMfN-->· 价格竞争力 = (4,000 − 加权均价) ÷ 1,500，卡 40%~100%（市场 2,500~4,000/人天）</span><br data-page-node-id="bhLF5e8vftUsuKpVi7RAGB">
+          <span data-page-node-id="OMMbsIEMVOCIYEok9LprSH" style="display:inline-block; padding-left:14px"><!--pnid:TJoc4uKcH3Z2q81BNTNVzO-->· 必要性支撑 = min(1, 必要性加权 ÷ 1.15)</span><br data-page-node-id="t31HcUStMhQ6EFr8AoFiXV">
+          <b data-page-node-id="wWx2TDHcDnH5U1hhtIldM7"><!--pnid:IKY5W17SCeQViqiT0XygZd-->⑨ 方案设计与技术选型</b><!--pnid:9vxOtGs3QLjgnwCcwP7Omq--> = 业务子项原价合计 × 占比；业务子项展示价 = 原价 × (1 − 占比)，两者相加等于原总价（占比按百分数填，默认 20 = 20%）
+        </div>
+      </span></h2>
+      <div data-page-node-id="ztwwXW6D9jIh2FXsiwmbHb" class="acc-block">
+        <div data-page-node-id="t7IgTgwGRv16SZEhdJwaO2" class="acc-top">
+          <span data-page-node-id="LVlZKVN02c8ZUVgsrG1yeB" class="acc-title"><!--pnid:ShN3KZ3GbhxjZ6RoCNLzXn-->客户报价接受度</span>
+          <span data-page-node-id="kCwLWXKZR98zLyByulp98p" class="acc-big" id="accVal"><!--pnid:3wkzr9KU7IvNGy9ZaUlQ4m-->—</span>
+          <span data-page-node-id="mGBNSRiBrDgzvFyqAazr2q" class="acc-tag" id="accTag"><!--pnid:C2mJzKEpHpgf4YeEnWE8Lv-->—</span>
+          <span data-page-node-id="XnBnBRQEUZl5wXhJvGJrC5" class="acc-hint" id="accHint"></span>
+        </div>
+        <div data-page-node-id="vZUGeLPRjHGssI34HbNtKy" class="acc-items">
+          <div data-page-node-id="e01hHaaQsaShklliYGJBAj" class="acc-item"><div data-page-node-id="TKK1cjueocu4FcQMarjKev" class="k"><span data-page-node-id="c7oIM38E5OjfDbIpyYn0RL"><!--pnid:M9X2pM7D1oK3Qlorpks2ir-->预算匹配</span><b data-page-node-id="OvtpBMgYDYT2r7IXpjbWHB"><!--pnid:gmOnQS0qwrxvzgswrnYgqo-->权重 35%</b></div><div data-page-node-id="CJfdzXnz57lRhX876gTsXd" class="v" id="accA"><!--pnid:lZHZjgpjc604OtIjsGcD4E-->—</div><div data-page-node-id="fRaTvSZyxRBk6ys6DFF5np" class="bar"><i data-page-node-id="fvvT0NtCjRU51Y7h1XiolF" id="accAb" style="width:0"></i></div></div>
+          <div data-page-node-id="82jOTeyprvtN06uKIXYBO2" class="acc-item"><div data-page-node-id="7hTjCydozzCAEMIrsqlXGr" class="k"><span data-page-node-id="axnIkGgINgKKhPUn14hoN3"><!--pnid:p0RI6wrmfz9WUW0BYd4rUx-->规模适配</span><b data-page-node-id="BSUxaEYi7cWIWd7GMRI9Vv"><!--pnid:eTrbK9PKeNaUq3XYfx7nxy-->权重 30%</b></div><div data-page-node-id="ixDOGyoFO0hZ1UX6tnGsB0" class="v" id="accB"><!--pnid:A6k3ZXNPCyXMGfhCG4ZBYU-->—</div><div data-page-node-id="c6Yee9XYaRRyRhpYSMG6ho" class="bar"><i data-page-node-id="LBc2As0ZT9FYUiSPgrOOuv" id="accBb" style="width:0"></i></div></div>
+          <div data-page-node-id="BIgj2kF6CqEqMbKNV2v94k" class="acc-item"><div data-page-node-id="F8eiyFwN6K5IOMqvTxwCa8" class="k"><span data-page-node-id="58SkbWkzcO6sHvxruCT2YV"><!--pnid:w9zACYwAiF2V7OpkUHSoRG-->价格竞争力</span><b data-page-node-id="jzCaOc4wyES9EfohSK5seU"><!--pnid:vG8WMzw8Bc45MEPAabozRY-->权重 20%</b></div><div data-page-node-id="CZbBbP6yTjPY22mfZyLdcI" class="v" id="accC"><!--pnid:BdVQy3USjGrCv5SDpPmcbM-->—</div><div data-page-node-id="RR3IW9cJ6fzxetTq5omGBg" class="bar"><i data-page-node-id="i3qysQ2LOkOTGYF2sIpCGH" id="accCb" style="width:0"></i></div></div>
+          <div data-page-node-id="pBykM5r4M1TDlZ4qMtQnQx" class="acc-item"><div data-page-node-id="QMgp6n1hKLIUfzMSXIwGjp" class="k"><span data-page-node-id="cSpGEKWoLSh6b01gAJkwsR"><!--pnid:Vu5Ts0Tnq6PYV9AugNIBBu-->必要性支撑</span><b data-page-node-id="wUvOL33EILulGZmwLSxy1x"><!--pnid:bCkRDSPSE8QmBE4qkKXgaQ-->权重 15%</b></div><div data-page-node-id="ryKk5VaxYPY9Em2TKgKiy2" class="v" id="accD"><!--pnid:Ryit3kVv0Ox07s2Ef82afm-->—</div><div data-page-node-id="P2vsIcrgEItBwfM0hy3mEv" class="bar"><i data-page-node-id="xYbBn4s1FF5mWsTFAPHA8N" id="accDb" style="width:0"></i></div></div>
+        </div>
+      </div>
+      <div data-page-node-id="aIjD4WIMgjYHFoYASJUNoK" class="resultGrid">
+        <div data-page-node-id="SotYtXN5tYhyM5vZTunbSB" class="resultLeft">
+          <div data-page-node-id="H0tmoilm2RdfKNKTsWtJIa" class="big"><div data-page-node-id="GqlFjUxgMpYyj2582MMEUG" class="k" id="rQuoteK"><!--pnid:84NZohjmVep73phuGJ03YN-->当前测算档：标准版 · 初（服务费，不含第三方）</div><div data-page-node-id="DB2vJocRyEEwMArfiRFua2" class="v" id="rQuote"><!--pnid:LHNACQ0V3zuviPs2t9jiIf-->—</div></div>
+          <div data-page-node-id="tn4ilWClBlEXJqJwr8YUL1" class="sub">
+            <div data-page-node-id="2jZCJvDdcO2V4qw3uegQrX" class="pill"><div data-page-node-id="i5p41RQ9zjcC719KMZEFCH" class="k"><!--pnid:amh7amptXJ6ubsurHWGBlU-->含第三方总价</div><div data-page-node-id="7Zwvk5PWRSPBFEamgRVeao" class="v" id="rTotal"><!--pnid:6tNnHPpxXHku4CPAF6iFNQ-->—</div></div>
+            <div data-page-node-id="V8lVYEGfhmysBm3ZEfJzrV" class="pill"><div data-page-node-id="YkvBpDdgxLPwMfjdIvjkhl" class="k"><!--pnid:P4XkkAWiVU3wbMG3LzynM1-->首报价（含谈判余量）</div><div data-page-node-id="6zatOoUDOlsJe3fqsIJdnc" class="v" id="rFirst"><!--pnid:qXinVBVjPVq1fE68UWvZrp-->—</div></div>
+            <div data-page-node-id="Ycj8f68KLKKP6sIla9K0dx" class="pill"><div data-page-node-id="0Le6cJN4OohOEbaqZ1sDN6" class="k"><!--pnid:itN5Fb67Iqa14gt61f4Pdr-->必要性加权系数</div><div data-page-node-id="9TQpH4IKBpYAqtHdYUdz5I" class="v" id="rNec"><!--pnid:DJ6KaMFyKIqPIRu5rnngtl-->—</div></div>
+            <div data-page-node-id="HsvsI71asdjvzyyQWJh6eu" class="pill"><div data-page-node-id="I4zJlovZsxWFDuUjMKvub9" class="k"><!--pnid:qS4CfixHxwhNNqPcH6Sx6f-->可砍空间（首报价→底线）</div><div data-page-node-id="E2sBdyHpegNPlSd0obRggO" class="v" id="rCut"><!--pnid:bjaLsIjMAXw5rHreLWudse-->—</div></div>
+            <div data-page-node-id="pB2EMaPMRLVQzt2CZd5e6v" class="pill"><div data-page-node-id="paEDtFQzqvoAAANl0lz6nb" class="k"><!--pnid:JPJ9jMl3orwk7fVd5zrO7m-->内部总成本（含免费维护）</div><div data-page-node-id="HoHbrgKliJoRmSvJnQpd5q" class="v" id="rCost"><!--pnid:ejzMYWm8ydSZy7On3obrg4-->—</div></div>
+            <div data-page-node-id="gX7NBIPKol0be7PuqnqIRL" class="pill"><div data-page-node-id="UvdMB2cNT7CM6iEXF2zdQx" class="k"><!--pnid:GxGKtEYoLV257Zwz0Hr0zm-->免费维护成本</div><div data-page-node-id="OZcVa7EIuokVO2Hb4s00L2" class="v" id="rMaint"><!--pnid:XBWV3vZX06zkAhqhcVSNsG-->—</div></div>
+            <div data-page-node-id="cIV4lO0T2rf6p8RqEraaWG" class="pill"><div data-page-node-id="bm8IgiLk7Hou7FP1y0E1J7" class="k"><!--pnid:5rqMmGkqVqq3MYtKOybAfi-->差旅费（成本 → 回收价）</div><div data-page-node-id="lrsbM3563iAifcNgsPz3Q9" class="v" id="rTravel"><!--pnid:ursA2jzQWiNcvyBbBRBDJ8-->—</div></div>
+            <div data-page-node-id="XRJo3t2domddQqNZKevWzO" class="pill"><div data-page-node-id="9WiGSLIjkEQY8Hw3w6DqUa" class="k"><!--pnid:vGeWRwAEvO8tltdAYDXItx-->方案设计与技术选型费</div><div data-page-node-id="Iv2ZbQ2Pu3DU9kBwJrvXLJ" class="v" id="rArch"><!--pnid:ipm2pXyOOFKmmHR3Jj7BF5-->—</div></div>
+            <div data-page-node-id="1HpJaAhlBE1sr258W89JL2" class="pill"><div data-page-node-id="Rn4jyOtjkZJingiMh2rhdO" class="k"><!--pnid:eQM4b9xeVAorAxfB07IRfO-->毛利额</div><div data-page-node-id="XA4TEmRoPajzF7y5gkELCy" class="v" id="rGp"><!--pnid:NgtGkA5LUFtHcrGOrHfib0-->—</div></div>
+            <div data-page-node-id="dyftAiUIUUjLQzbiWZsXbO" class="pill"><div data-page-node-id="q405F53AFMTZUMcf4nFjNl" class="k"><!--pnid:7t3aCajlGye2Z5NGXQ0DIe-->毛利率</div><div data-page-node-id="NNbv5TLGH6qAg7jsak8aZh" class="v" id="rGm"><!--pnid:xwOgRze4bX2AUIWbDl9jeL-->—</div></div>
+            <div data-page-node-id="pijeTrPdofFY08c0B2N9XS" class="pill"><div data-page-node-id="i6NFETuXyU0Y0YQW83evx9" class="k"><!--pnid:yXQaFoCMN8EID5TCT9ga49-->毛利 30% 底线价</div><div data-page-node-id="ZlSI5RmIOltdYFkM4hCPmb" class="v" id="rFloor"><!--pnid:sejKca5l7prtxkosK0yzrv-->—</div></div>
+          </div>
+        </div>
+        <div data-page-node-id="pQ1GCg1pniBwJWAzCWBqTA" class="resultRight">
+          <h3 data-page-node-id="zC9u9AR2vVLY5dI6RCh00w"><!--pnid:bAKTu8D7rK3YsZaZ2VqRuz-->发出去之前的校验与判断</h3>
+          <div data-page-node-id="kqzIGZwDY26Nx6pTi4VMtF" class="checks" id="checks"></div>
+        </div>
+      </div>
+    </section>
+
+    <!--pnid:6e5CgQapugC3avGjDkp2pZ--><!-- ① 单人成本 -->
+    <section data-page-node-id="EjnGYnt5sMc24aTRyVzfDr" class="card">
+      <span data-page-node-id="5gokC9j9Igm6IlH847yMhx" class="kicker"><!--pnid:fKJzHaB3yDNffv9APA8kMe-->STEP 1</span>
+      <h2 data-page-node-id="Gv9l5M0VtbMcZaBK2YOgA0"><!--pnid:EeTedIj9OyJ4j7IuHFh3d6-->一个人一天的成本（全队共用系数）</h2>
+      <div data-page-node-id="NDMyUfjY2lHvejHEyK3uQ7" class="tabs">
+        <div data-page-node-id="b2WfiVjt0gcqiRF5rsyksv" class="tab" id="tabA" onclick="setMode('A')"><!--pnid:mf4gkQWPACI5LaNUieyBi4-->方式 A｜从月薪推</div>
+        <div data-page-node-id="ddzK2XaZlFOAnC3X66bo6J" class="tab on" id="tabB" onclick="setMode('B')"><!--pnid:ShYBJNIv6LS9C8f6YJBHjy-->方式 B｜直接估月成本</div>
+      </div>
+
+      <div data-page-node-id="v7CTuJBQQAOb0qhDPGMaTJ" id="boxA" style="display:none">
+        <div data-page-node-id="Y71TFhijtAja4B5R1qrnCy" class="row"><label data-page-node-id="KlpEVoPUSbKNWVAtSrLOCd"><!--pnid:pPbcaHyo9PXlpVIyyesNpl-->参考月薪（税前）</label><input data-page-node-id="xT6pScm73oiplx0xi93EXS" id="salary" oninput="calc()" step="500" type="number" value="12250"><span data-page-node-id="0BnplJ1XAPxhafcucnTkUP" class="hint"><!--pnid:whNfUD8V5K7fabjvxYlbFK-->元/月</span></div>
+        <div data-page-node-id="mY9EZcigWbojuFVAh01gdQ" class="row"><label data-page-node-id="aCBQRmuOvThhbjtAdFeatn"><!--pnid:3yNpz0J08w0eXiSsoomePC-->社保公积金系数</label><input data-page-node-id="h6dgzfGRVb1J0LXELVkDDe" id="ssc" max="1" min="0" oninput="calc()" step="0.05" type="number" value="0.5"><span data-page-node-id="Lw0drEg8Wt6nyKj1P22aqd" class="hint"><!--pnid:lt5ke8n5iLfNySLAxIRY6l-->深圳全额缴约 0.4~0.6</span></div>
+        <div data-page-node-id="KfGmU00AUnwpDDKPVuMoSh" class="row"><label data-page-node-id="YsdWNM7b6oVKAInHwBmofG"><!--pnid:oYR30WLcJXpyg0R2rmOIc1-->管理分摊系数</label><input data-page-node-id="bkX9YdS8NjhlA8UpTwGTu0" id="mgmt" max="1.5" min="0" oninput="calc()" step="0.05" type="number" value="0.4"><span data-page-node-id="eRYREmuRmSSBdxXEQMArO1" class="hint"><!--pnid:3DIJM3iZcdX7cwW0m7xCr7-->场地/设备/行政等 0.3~0.5</span></div>
+        <div data-page-node-id="vsVCrYVghR4nqmUtpFSLm1" class="row"><label data-page-node-id="PcT1kRV3meuQz199QSqdzS"><!--pnid:njZE2QQ0cfyv1kPj1ItLUc-->每月计薪天数</label><input data-page-node-id="wQ0ITWvms284TZtCXAZTec" id="days" oninput="calc()" step="0.25" type="number" value="21.75"><span data-page-node-id="jdV7YqWppYQPTpbeuSlH5g" class="hint"><!--pnid:NiApZ8OSQ8zPsDytBy8NAM-->法定月平均工作日</span></div>
+        <div data-page-node-id="W3a8c0f7LbSIRsg7q6cwTo" class="row"><label data-page-node-id="uiEYProO7BADuKLZML78UL"><!--pnid:h9pIIZHTvbdLJJFvPK8scd-->对外定价倍数</label><input data-page-node-id="aLfbrckp1LgZKBIuiyCI40" id="mult" max="10" min="1" oninput="multChanged()" step="0.1" type="number" value="2.2"><span data-page-node-id="6ZQr6saLLKTsDmsAfmrNrn" class="hint"><!--pnid:RUAa6lOkfAabtJKdMls2Pt-->全成本 × 2~2.5（与目标毛利率互为表里）</span></div>
+      </div>
+
+      <div data-page-node-id="gcfhrXhy1rZ0v2rtWG58is" id="boxB">
+        <div data-page-node-id="dUDKxLeMuILWpW9mKeIwke" class="row"><label data-page-node-id="FbZAutNltzIXILfGXwjzFa"><!--pnid:n21t0FisY1EI74q7rUg2qH-->参考月综合成本</label><input data-page-node-id="Yqwagyhz4ewJ6Hx3kcF7v2" id="mcost" oninput="calc()" step="500" type="number" value="25700"><span data-page-node-id="0ZwqEWv0e8rmt4ZAHANBt3" class="hint"><!--pnid:DHdt2EmsaySKGJfMcKCHcY-->元/月</span></div>
+        <p data-page-node-id="TjSCLCT9H1p5LtNJdpxgUV" class="hint" style="margin:6px 0 0 182px"><!--pnid:urbPHmuoPb9wQirSpAOwV9-->拍脑袋估：工资 + 社保公积金 + 场地设备行政分到他头上的全部开销。</p>
+        <div data-page-node-id="lCNKzUL8Fuv0dRhG9aNv1d" class="row" style="margin-top:10px"><label data-page-node-id="pOYytDH7657R0MfBdr0SuO"><!--pnid:se9ElhmtkPK1RSwQqYSKTi-->对外定价倍数</label><input data-page-node-id="Z7VhPdZdedcIo95Grb0Oor" id="multB" max="10" min="1" oninput="multChanged()" step="0.1" type="number" value="2.2"><span data-page-node-id="bIwwAVbonVx619r5bs2MqG" class="hint"><!--pnid:XYMBhAtlBpVuhnMqmE9YMo-->月成本 ÷ 21.75 = 日成本，× 倍数 = 对外单价</span></div>
+        <div data-page-node-id="ONGo2wQlUvflgfjNirKWIe" class="row"><label data-page-node-id="ZCBaT5urA28qo4vHFAlINL"><!--pnid:ja5Wjm0JEXNpUk6F38Es2p-->每月计薪天数</label><input data-page-node-id="DAiyRNlX1CpC3PJbX2ljFK" id="daysB" oninput="calc()" step="0.25" type="number" value="21.75"><span data-page-node-id="3Xz0O960OgsDhuYYq0fGRN" class="hint"><!--pnid:46mMHhC0cjY9ys2SDbcHs0-->法定月平均工作日</span></div>
+      </div>
+
+      <div data-page-node-id="lXUvq2CQF4QwcUcaf2sohG" class="out">
+        <div data-page-node-id="fowu9AcmUNKlSe1HC8LZa5" class="pill"><div data-page-node-id="QtuTwpfco6KyAFbVSuK7VW" class="k"><!--pnid:hRjQrw466lPvoyIObdD3hg-->参考月综合成本</div><div data-page-node-id="08Efq2V7Nclwo5vCQ5FN8R" class="v" id="oMonth"><!--pnid:C5MJXCrL3XrsgzhMey21UM-->—</div></div>
+        <div data-page-node-id="AEX9ktNdRehpJKxnbn7rnu" class="pill"><div data-page-node-id="v0EU7sbCkwMjvKtAMZcJ69" class="k"><!--pnid:9b6MiVqJtXvgmnVh0ISKvc-->参考内部日成本</div><div data-page-node-id="ZC6j8wIlQcpmlDiS3V8esv" class="v" id="oDay"><!--pnid:2lJ9KeWxo2ftPZr9Xa7T2l-->—</div></div>
+        <div data-page-node-id="BmKIGv065oFkATC7oyGB3W" class="pill"><div data-page-node-id="ai7zvKDAh3iNBEer0rNDyE" class="k"><!--pnid:r5a23t5C5NnC9aC4vimnx5-->参考对外人天单价</div><div data-page-node-id="L7IUpi9Z605YYVv9x8Ztkl" class="v" id="oRate"><!--pnid:vNRJ2Mts2rClIoaz0CmC8f-->—</div></div>
+      </div>
+    </section>
+
+    <!--pnid:RFZ0lkLTZA7hIt1GIV4w8f--><!-- ③ 参数与客户判断 -->
+    <section data-page-node-id="EaxMm8Dr0uR2n9bUlQlUxJ" class="card">
+      <span data-page-node-id="3nKuFrgJ7MZwFaFVQXdKcW" class="kicker"><!--pnid:xnfUiOrchtlUsqxOVUR5kg-->STEP 3</span>
+      <h2 data-page-node-id="4NqVf75ezeG7sqv8IFn8q6"><!--pnid:Ur1fo6kruPQnGjHihsr6Ms-->参数与客户判断</h2>
+      <div data-page-node-id="dZxJRFBCF1ZXmfVxyRcL4C" class="row"><label data-page-node-id="SCHsPAXSgZB7e0K9huCTiR"><!--pnid:CJHGAND5iekR6JFJ1c332r-->目标毛利率</label><input data-page-node-id="VxvuiaqEoHg65A94faPVXQ" id="gm" max="0.9" min="0" oninput="gmChanged()" step="0.005" type="number" value="0.545"><span data-page-node-id="2AMnheh46uFJlobUNM2izE" class="hint"><!--pnid:CHQddPqeirvkRqtr7TmvcJ-->定价锚：倍数 = 1 ÷ (1 − 毛利率)，与 STEP 1 倍数联动；红线 ≥ 30%</span></div>
+      <div data-page-node-id="Ix4ELlkyOpl9bqmco7PfWg" class="row"><label data-page-node-id="Di22S7HW85kJpfJiKDXMnH"><!--pnid:0IU4ZLiSViyH5AgFxtgRYq-->第三方代付（模型 API 等）</label><input data-page-node-id="SlsnqhbtsdpJzDRbeJ7Xn7" id="third" min="0" oninput="calc()" step="1000" type="number" value="0"><span data-page-node-id="cZGHlXQnwhSJghf0e4DbnP" class="hint"><!--pnid:wGgGrteyn6OOn3zV87FD4c-->实报实销，不进毛利口径</span></div>
+      <div data-page-node-id="v5ze2rohppsEDfr3E49Z7R" class="row"><label data-page-node-id="KOAhlvgpcBqA5OUQ7nDouz"><!--pnid:iQ67Lz7eLNAI3xvkE6oEfI-->差旅费（¥）</label><input data-page-node-id="MhbJPcuJtVKxn0W1NsNcQK" id="travel" min="0" oninput="calc()" step="1000" type="number" value="0"><span data-page-node-id="4wY9bomUCPexiP8vqxcXDq" class="hint"><!--pnid:XmGr5MEqEGEK1FOwtTMktV-->往返交通 + 住宿 × 出差人天；进内部成本，按加成率回收进报价（深圳本地可填 0）</span></div>
+      <div data-page-node-id="uTBNUFejFcNwO5HMALiuDI" class="row"><label data-page-node-id="cqvY5hhEzjFLzwVumGzFv9"><!--pnid:uVbWz7DCbharGGZekeA9fz-->谈判余量</label><input data-page-node-id="bbniwwntLDDl9EANukOVsX" id="bargain" max="0.4" min="0" oninput="calc()" step="0.01" type="number" value="0.05"><span data-page-node-id="Jl2cJvnvAJfHjiJsykXdlr" class="hint"><!--pnid:dpp0fJzZHb1rjMYwAn7JvQ-->首报价 = 目标价 × (1+余量)</span></div>
+
+      <h3 data-page-node-id="7loTr5PvJeLSCSGrXEWgF0"><!--pnid:RDc3FAy6ke1f9EZQhXMbS7-->客户规模与财力</h3>
+      <div data-page-node-id="IILtYn11KjCh1vziHGH16x" class="row"><label data-page-node-id="o0ufr0iRHEBBvaOuAEeIxC"><!--pnid:XWNSEtgM1fEFOEeH6H9EdE-->客户年营收（万元）</label><input data-page-node-id="T3X1F7cxZ9VF5xnJyozkvQ" id="rev" min="0" oninput="calc()" step="500" type="number" value="8000"><span data-page-node-id="lowo4eU0ROdugPmwXbmZC5" class="hint"><!--pnid:uchhF8GpGcIZE57qlKCbsG-->财力档按营收自动判</span></div>
+      <div data-page-node-id="x90BodDtXi7OXGhmKw3WtI" class="row"><label data-page-node-id="FWH1geNOVejDiIBTz4jaUW"><!--pnid:JmaSFyTA68EqEfkKBAOvcP-->公司人数（人）</label><input data-page-node-id="Gp40ek4Pd2EWNfvJkiu6kd" id="headcount" min="0" oninput="calc()" step="10" type="number" value="30"><span data-page-node-id="ENDCrKBKalOiBAegR5ocgp" class="hint"><!--pnid:QzxIB10DqgOoKfzoSsAAnR-->规模辅助参考</span></div>
+      <div data-page-node-id="V7QMF5LDK8eutuufzerZfU" class="row"><label data-page-node-id="JRiYkrqKDbx1ue0eOEOjba"><!--pnid:CBFMfHbSAU1FmYiotn8HXc-->客户一期预算上限（¥）</label><input data-page-node-id="V1l7NQYylGgb7AsaYrXYS6" id="budget" min="0" oninput="calc()" step="10000" type="number" value="200000"><span data-page-node-id="ywIhbNjjO5i0xuxcmqSay9" class="hint"><!--pnid:fdYXj5JU0yZQKrTMzng3Za-->预算线校验用</span></div>
+      <div data-page-node-id="5CK8cf0oV0fibIhrjuP6cb" class="hint" style="margin:4px 0 0 182px"><!--pnid:JpeL7MRlEBTmsK40nswqB2-->自动判档：营收 2 亿+ 视为充裕；5000 万~2 亿 一般；5000 万以下紧张。判断见 RESULT 校验区。</div>
+
+      <h3 data-page-node-id="SzIcm8EXJgY95j2893Wlnl"><!--pnid:6E59uybnKo7eRzFnjAlYxD-->免费维护期（成本已计入毛利）</h3>
+      <div data-page-node-id="Sss2eHvS8tB71AE2JjSSX1" class="row"><label data-page-node-id="97tp5Z55nCSIJBIvx2wWoC"><!--pnid:o3wuj1XVPAPwryws8u3KX4-->免费维护期（天）</label><input data-page-node-id="etaU0scLjN67xEpuz9nmcQ" id="maintDays" min="0" oninput="calc()" step="5" type="number" value="30"><span data-page-node-id="OnpFKOEOJnSOtUISQNeQ1S" class="hint"><!--pnid:uhrx9m8nsUMexQgzeUx80u-->合同口径：前 30 天可复现缺陷免费修</span></div>
+      <div data-page-node-id="UaZpVB4fMFtg0h0YkmuNJ6" class="row"><label data-page-node-id="90NbB1sOHyl1ATn6fADJSK"><!--pnid:WxW5lP892dJXeaIIAE1vvD-->维护投入（人天/月）</label><input data-page-node-id="ogrwh2XEL24dKOKiDH2b6k" id="maintPm" min="0" oninput="calc()" step="0.5" type="number" value="3"><span data-page-node-id="RmukhH2QPKtM1ZgHKH83rD" class="hint"><!--pnid:dBs5WWyc8cWVRESVaThdzq-->免费维护只修可复现缺陷，按事件量估（驻场值守已计入尊享档额外服务人天，不重复算）</span></div>
+      <div data-page-node-id="TqEPO7Dzfgs0Oeodmg2uvt" class="hint" style="margin-top:10px"><!--pnid:WKKyPsGjz6dj3jQBvvlfUD-->人天数和难度改在 STEP 2 每条子项上；维护是成本端项，不进报价。</div>
+    </section>
+
+    <!--pnid:leMeyev6ADtCuIpl1QGExY--><!-- ② 方案子项明细 -->
+    <section data-page-node-id="AsrA1r5htXyZaSd1mfMBt6" class="card wide">
+      <span data-page-node-id="nw7srg17Ri08JeHGZtMhux" class="kicker"><!--pnid:ZmxKFeQVJWUM5rr1b7dQyP-->STEP 2</span>
+      <h2 data-page-node-id="VMGDcPIWDxOMwQc6s1vzej"><!--pnid:DIuYgoj5pOSN3U7pZ9f94H-->方案子项明细（私域社群 AI 中控 · 每条可编辑）</h2>
+      <p data-page-node-id="nMBIRJRhEFkWgoRVQDu2Jc" class="hint" style="margin-bottom:4px"><!--pnid:zXBowKXrmvVlXcU311LwYV-->子项金额 = 人天 × 单价 × 难度 × 必要性；方案设计与技术选型费按建设费比例另计，不占子项金额。改任何一格即时重算。</p>
+      <table data-page-node-id="Z0EQP98KpXBFqLnjeLWOXG" id="items">
+        <thead data-page-node-id="Zh3cewV3tlXClelxuDHUeT"><tr data-page-node-id="FNIKlpUJPcVp7hsGI1Ra8P">
+          <th data-page-node-id="RFXVCtr1OwljbVNhM1VMLQ" style="width:29%"><!--pnid:ib6SaEgi802gdyxBaDs5pS-->子项</th><th data-page-node-id="fU3dCYn505XbPE2nnPqNif" style="width:7%"><!--pnid:m2MA44uRgp9hk2tESOYxpP-->人天</th><th data-page-node-id="gAgdOvXIxTMMTREsJgMMgM" style="width:11%"><!--pnid:ytsA2w3ApaGTmphWeQpytd-->难度</th>
+          <th data-page-node-id="Ic9Yw6QTHv02JkDLlrc7Xe" style="width:11%"><!--pnid:mPJi7dWpGXvzyIHCODqT2C-->必要性</th><th data-page-node-id="jP19Df6FmoYfytoQsuFk1c" style="width:11%"><!--pnid:MU5yzMri3HPuefn97QKKv2-->对外单价</th><th data-page-node-id="E42ZW1RXmF1G0DOnnSJmNq" style="width:12%"><!--pnid:2bCXnxFwV1KZ82EAeQ0pkZ-->金额</th>
+          <th data-page-node-id="Ix2QezGvSFFOgTH85ekAJN" style="width:7%"><!--pnid:jjSkSUqNugG21VLeU1ERUR-->计价</th><th data-page-node-id="loqJ0p826WtFNTBsApUWqA" style="width:4%"></th>
+        </tr></thead>
+        <tbody data-page-node-id="s3Ya5zJ5JHgvQVDMdmFceD" id="itemsBody"></tbody>
+        <tfoot data-page-node-id="aRXhj1Vz6dcId9zMUYOipD"><tr data-page-node-id="W0iXyRT3JiPzHGtuQs7YCl">
+          <td data-page-node-id="N4IWTjnJiSTfslIjbwxDg2"><!--pnid:Es2vuwyALse9XE6u7AKbuo-->合计 <span data-page-node-id="2USW6SH2pMja1V5AvBWrxk" class="h" id="grandDesc"><!--pnid:c0TpNYXLXQ0hS44ry0l298-->—</span><small data-page-node-id="FEto8jF5OgLMLqfoyynvDP" style="color:#a8b4c5; font-weight:400"><!--pnid:GySFSG7ybvaId4TRos8oJx-->（另加方案设计与技术选型费）</small></td>
+          <td data-page-node-id="VyKNBi8KjdiFzxNkcbEUgI" id="grandDays"><!--pnid:7b01zfPMpdhlfiDE1HjNWp-->—</td><td data-page-node-id="dmUl8Twsa0yWjZpHpkDxpF"></td>
+          <td data-page-node-id="uh9H9BNPR4EY0IKhHUiSlz" id="grandRate"><!--pnid:HFNxErtTU8NBiXrNyJtCBK-->—</td>
+          <td data-page-node-id="jBd82S9brwXZqECh5oDblN" id="grandAmt" style="text-align:right"><!--pnid:lyDQomYRxcKytkz29ztGW2-->—</td>
+          <td data-page-node-id="AtnQPjjimgiWEnzNb0a4gj"></td><td data-page-node-id="wMaLpVGNb0bWYLupsviRyb"></td>
+        </tr></tfoot>
+      </table>
+      <div data-page-node-id="PQufOKcFbZTMRexrCRGw6D" class="linkrow">
+        <input data-page-node-id="UQ3yCMHmaoFdsepTz2TqUy" checked id="autoRate" onchange="setAutoRate(this.checked)" type="checkbox"><label data-page-node-id="WBURV570d3Clh1aHlo1Esm" for="autoRate"><!--pnid:dv8FDKbMGAwx2mOJ8tKFTG-->单价自动 = STEP 1 对外单价（手动改单价会自动关闭）</label>
+      </div>
+      <div data-page-node-id="SWXJmMFblY5dzFPeHqCIqd" style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap">
+        <button data-page-node-id="fSm064qRvxkYKwjVbkSjyl" class="btn" onclick="addRow()"><!--pnid:EgG0taf9MJyFRt4MY1CjW2-->+ 加一条子项</button>
+      </div>
+      <p data-page-node-id="O34AKzMCGogLNKZJAhs23l" class="hint" style="margin-top:10px"><!--pnid:DycHhlm3jP3STdl6acRr0Z-->「计价」不勾 = 已含不另加价（如 02.06），金额计 ¥0 但人天仍计入内部成本；难度是报价端的风险溢价，<b data-page-node-id="2tlCYWyop0tF5xhyK9RK61"><!--pnid:AXmzbpEYwCn7Ns7a1lhYxk-->必要性是每条子项的刚性系数（刚需 1.2 可上浮、弱需求 0.7 收敛）</b><!--pnid:EL9AqZcfnre9FIRKAUYScD-->，两者都不进内部成本。</p>
+    </section>
+
+    <!--pnid:g2EVlhOZxY9FT0F5A5iknx--><!-- ②.5 平台架构设计与生产部署 -->
+    <section data-page-node-id="JltW6KXhVVbvspYubWx4fN" class="card wide archCard">
+      <span data-page-node-id="WiQYWucc7ka635dwUbNuNK" class="kicker"><!--pnid:zDlYDr7gHITqxuBTv5DIZM-->SOLUTION DESIGN &amp; TECHNOLOGY</span>
+      <h2 data-page-node-id="BmescKfHwuxozpX65UNKP9"><!--pnid:WrDrnJz1DuSxilz86Lo2JJ-->方案设计与技术选型</h2>
+      <p data-page-node-id="6wlrrETUIqPAecFnOtR0L2" class="hint" style="margin-bottom:4px"><!--pnid:Lc8zC3bYGp6XuHSdSovSca-->独立交付、单列计价：业务方案梳理与蓝图设计、系统架构与技术路线、技术栈选型与可行性验证、接口与数据规范、部署与上线方案。业务子项按 <b data-page-node-id="15jk8i4cCcwMWuwosDMXFe"><!--pnid:UFoCVWZuxgu8fyZfi76rxO-->(1 − 占比)</b><!--pnid:0Bksb6zuTUROSjTrrLwhis--> 计价——方案与选型的价值显性化，每条业务子项的报价同步降低，总价不变。</p>
+      <div data-page-node-id="inK2mLRfL3FgptmVlob21H" class="row"><label data-page-node-id="o0VMVu0CQOCOiKr7QbfFng"><!--pnid:IYHDce7KbqH05opHcAVp69-->方案设计与技术选型占比（%）</label><input data-page-node-id="wovlBMD4t7K96wJG0678iT" id="archRatio" max="40" min="0" oninput="calc()" step="0.0001" type="number" value="20.8767"><span data-page-node-id="uurjKbC7lW31TdbHYmCN38" class="hint"><!--pnid:z86baIqyMoRE0VIvlpuMqy-->填百分数：20 = 20%；建议 15~20</span></div>
+      <div data-page-node-id="TOXFLoMkg265RJP4sBGrER" class="out">
+        <div data-page-node-id="dJ4fRFXJiALzIAjZ8DDnYH" class="pill"><div data-page-node-id="f6JrrHdMpo7ym8vDvoIk3W" class="k"><!--pnid:CeMQVMdUXyxQRT6j8eZA1D-->业务子项原价合计</div><div data-page-node-id="EzUXbiGIZbbda34NKTXVqj" class="v" id="archBase"><!--pnid:ZjjirkCYiSuDbsjAUlhJsC-->—</div></div>
+        <div data-page-node-id="pEBsc96LQ5H6YvFD2ZnPPx" class="pill"><div data-page-node-id="9o86yXW4Iib5wzkST56tdd" class="k"><!--pnid:Al9pVlVu3AlnhkiIk0oobL-->子项让价后合计（每条 × (1−占比)）</div><div data-page-node-id="YCVBlgOB7biYqYzKGcBRHX" class="v" id="archSub"><!--pnid:dG1D3uAH9PpjkAu3mN3IFi-->—</div></div>
+        <div data-page-node-id="SFArOnnQTi9EoSo6IpqWxS" class="pill"><div data-page-node-id="HDHWHXVaUeVzUeeUq6UWZq" class="k"><!--pnid:FYWmzl15WHfti2MAKOWy6Y-->方案设计与技术选型费</div><div data-page-node-id="AL1GVxMLqthgPsC3PeOZBB" class="v" id="archFee"><!--pnid:WxWzhOPXtO9MAdd2z4kiT0-->—</div></div>
+      </div>
+    </section>
+
+  </div>
+
+  <p data-page-node-id="kPuvHpuHQ2FXQNE0BsgJQp" class="foot">
+    <b data-page-node-id="c0gC6UM3x1NGd5fCViA4GR"><!--pnid:GjYucNnBQqsdbwOXp2IRTz-->口径溯源</b><!--pnid:SgNy8i46YRFdhnveeHUcrS-->：点击「测算结果」标题旁的 <b data-page-node-id="w2ZT8nwYwYrhpnBaltSx6b"><!--pnid:fKY6Zsv5nq7lzuYgMJrkHz-->!</b><!--pnid:l5NLcX1sUwXYG6J28mcxDv--> 查看全部计算口径与公式（日成本、单价与毛利率互换、子项金额、维护成本、差旅回收、毛利率与底线价、客户报价接受度）。模板数值仅为参考，请按项目实际调整。
+  </p>
+</div>
+
+<script data-page-node-id="5Cw3El3EvkRYT1XcFo49JL" data-pnid-children="GA5nhonCTLpGSVoysIZgMS">
+var fmt = function(n){ return '¥' + Math.round(n).toLocaleString('zh-CN'); };
+var num = function(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; };
+var esc = function(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); };
+
+var STORE = 'wxQuoteFusionV1';
+var mode = 'A';
+var autoRate = false;
+var modNames = {
+  1: '01 · 群聊读取与信息摘取',
+  2: '02 · 社群运营自动化',
+  3: '03 · 素材与知识沉淀',
+  4: '04 · 历史聊天记录导入',
+  5: '05 · 选品与营销分析',
+  6: '06 · 订单、履约与经营闭环',
+  7: '07 · 销售跟进与企微业务协同'
+};
+var DIFFS = [
+  [0.85,'0.85 简单'],[0.9,'0.9 简单'],[0.95,'0.95 略简'],[1,'1.0 常规'],[1.05,'1.05 略高'],
+  [1.1,'1.1 略高'],[1.15,'1.15 中等偏下'],[1.2,'1.2 中等'],[1.25,'1.25 中等偏上'],[1.3,'1.3 中高'],
+  [1.35,'1.35 高'],[1.5,'1.5 高难'],[2,'2.0 极高']
+];
+var NECS = [
+  [1.2, '1.2 刚需'], [1, '1.0 强需求'], [0.85, '0.85 一般'], [0.7, '0.7 弱需求']
+];
+var defaultItems = [
+  {mod:1, name:'01.01 私域社群接入、消息采集与打卡统计', days:5, diff:1.35, nec:1.0, rate:3379, bill:true},
+  {mod:1, name:'01.02 好评与体感反馈摘取归档', days:3.5, diff:1.3, nec:1.0, rate:3379, bill:true},
+  {mod:2, name:'02.01 群内运营动作与内测上课剧本', days:4.5, diff:1.25, nec:1.0, rate:3379, bill:true},
+  {mod:2, name:'02.02 打卡点评与个性化关怀', days:3, diff:1.3, nec:1.0, rate:3379, bill:true},
+  {mod:2, name:'02.03 多账号多角色协同', days:3, diff:1.3, nec:1.0, rate:3379, bill:true},
+  {mod:2, name:'02.04 AI 感消除与灰度放量', days:1, diff:1.0, nec:1.0, rate:3379, bill:true},
+  {mod:3, name:'03.01 产品、方法论、话术与多源素材入库', days:4, diff:1.2, nec:1.0, rate:3379, bill:true},
+  {mod:3, name:'03.02 检索、权限、组织岗位映射与更新机制', days:2.5, diff:1.2, nec:1.0, rate:3379, bill:true},
+  {mod:4, name:'04.01 历史记录导出与同步', days:2, diff:1.35, nec:1.0, rate:3379, bill:true},
+  {mod:4, name:'04.02 语料清洗与术语、套路提炼', days:2, diff:1.15, nec:1.0, rate:3379, bill:true},
+  {mod:5, name:'05.01 市场调研、机会评估与六折定价测算', days:3, diff:1.2, nec:1.0, rate:3379, bill:true},
+  {mod:5, name:'05.02 竞品差异化分析与 Slogan 定位', days:2, diff:1.15, nec:1.0, rate:3379, bill:true},
+  {mod:5, name:'05.03 打品素材、笔记、报备海报与节点量产', days:4.5, diff:1.25, nec:1.0, rate:3379, bill:true},
+  {mod:5, name:'05.04 年轻化包装视觉与详情页初稿生成', days:3, diff:1.25, nec:1.0, rate:3379, bill:true},
+  {mod:5, name:'05.05 3–7 天打品课程制作', days:3.5, diff:1.2, nec:1.0, rate:3379, bill:true},
+  {mod:6, name:'06.01 订单表处理、八爪云拉表日更与对账出表', days:3.5, diff:1.25, nec:1.0, rate:3379, bill:true},
+  {mod:6, name:'06.02 打卡奖励发货自动制表', days:2, diff:1.1, nec:1.0, rate:3379, bill:true},
+  {mod:6, name:'06.03 跨群售后协同与金山文档自动登表', days:2.5, diff:1.2, nec:1.0, rate:3379, bill:true},
+  {mod:6, name:'06.04 单客户单活动运营数据复盘', days:2, diff:1.15, nec:1.0, rate:3379, bill:true},
+  {mod:7, name:'07.01 企微智能表格与面聊客户状态自动更新', days:3, diff:1.3, nec:1.0, rate:3379, bill:true},
+  {mod:7, name:'07.02 跨岗位任务自动派发与寄样闭环回写', days:3, diff:1.3, nec:1.0, rate:3379, bill:true},
+  {mod:7, name:'07.03 大品运营方案、客户排期跟进与开团自动报备', days:3, diff:1.25, nec:1.0, rate:3379, bill:true}
+];
+var items = JSON.parse(JSON.stringify(defaultItems));
+var defaultTiers = [
+  {name:'全量 · 四批交付', maint:30, extra:0, pos:'7 模块 22 子项全量交付：30 天免费维护 + 交接培训 + 交付文档'},
+  {name:'全量 + 运维', maint:90, extra:8, pos:'+90 天维护 + 2 轮业务规则调优 + 月度运营报告'},
+  {name:'全量 + 运营陪跑', maint:180, extra:20, pos:'+180 天维护 + 4 轮调优 + 专家支持 + SLA 响应保障'}
+];
+var tiers = JSON.parse(JSON.stringify(defaultTiers));
+var selTier = 0;
+var savedIds = ['salary','ssc','mgmt','days','mult','mcost','multB','daysB','gm','third','travel','archRatio','bargain','maintDays','maintPm','budget','rev','headcount'];
+
+/* ---------- 模式切换 ---------- */
+function applyModeUI(){
+  document.getElementById('tabA').className = 'tab' + (mode==='A' ? ' on' : '');
+  document.getElementById('tabB').className = 'tab' + (mode==='B' ? ' on' : '');
+  document.getElementById('boxA').style.display = mode==='A' ? '' : 'none';
+  document.getElementById('boxB').style.display = mode==='B' ? '' : 'none';
+}
+function setMode(m){ mode = m; applyModeUI(); calc(); }
+
+/* 目标毛利率 ⇄ 对外定价倍数：倍数 = 1 ÷ (1 − 毛利率)，互为表里，改任一端另一端自动跟随 */
+function gmChanged(){
+  var g = num('gm');
+  if(g >= 0 && g < 0.9){
+    var ms = String(Math.round((1 / (1 - g)) * 100) / 100);
+    document.getElementById('mult').value = ms;
+    document.getElementById('multB').value = ms;
+  }
+  /* 改毛利率 = 重新定价：若单价曾被手动锁死，自动解锁并按新单价全量刷新 */
+  if(!autoRate) setAutoRate(true);
+  calc();
+}
+function multChanged(){
+  var m = mode === 'A' ? num('mult') : num('multB');
+  if(m > 1){
+    document.getElementById('gm').value = String(Math.round((1 - 1 / m) * 1000) / 1000);
+  }
+  if(!autoRate) setAutoRate(true);
+  calc();
+}
+
+function setAutoRate(v){
+  autoRate = v;
+  document.getElementById('autoRate').checked = v;
+  if(v) calc();
+}
+
+/* ---------- 子项表 ---------- */
+function renderItems(){
+  var tb = document.getElementById('itemsBody');
+  var html = '';
+  var mods = [];
+  items.forEach(function(it){ if(mods.indexOf(it.mod) < 0) mods.push(it.mod); });
+  mods.forEach(function(m){
+    items.forEach(function(it, i){
+      if(it.mod !== m) return;
+      var optHtml = '';
+      DIFFS.forEach(function(dv){
+        optHtml += '<option value="' + dv[0] + '"' + (Math.abs(it.diff - dv[0]) < 0.001 ? ' selected' : '') + '>' + dv[1] + '</option>';
+      });
+      var nv = it.nec === undefined ? 1 : it.nec;
+      var necHtml = '';
+      NECS.forEach(function(nv2){
+        necHtml += '<option value="' + nv2[0] + '"' + (Math.abs(nv - nv2[0]) < 0.001 ? ' selected' : '') + '>' + nv2[1] + '</option>';
+      });
+      html +=
+        '<tr>' +
+        '<td><input type="text" data-i="' + i + '" data-f="name" value="' + esc(it.name) + '"></td>' +
+        '<td><input type="number" data-i="' + i + '" data-f="days" step="0.5" min="0" value="' + it.days + '"></td>' +
+        '<td><select data-i="' + i + '" data-f="diff">' + optHtml + '</select></td>' +
+        '<td><select data-i="' + i + '" data-f="nec">' + necHtml + '</select></td>' +
+        '<td><input type="number" data-i="' + i + '" data-f="rate" step="100" min="0" value="' + it.rate + '"></td>' +
+        '<td class="amtCell' + (it.bill ? '' : ' inc') + '" data-f="amt" data-i="' + i + '">—</td>' +
+        '<td style="text-align:center"><input type="checkbox" data-i="' + i + '" data-f="bill"' + (it.bill ? ' checked' : '') + '></td>' +
+        '<td><button class="del" data-act="del" data-i="' + i + '" title="删除这条">×</button></td>' +
+        '</tr>';
+    });
+    html +=
+      '<tr class="modSub" id="sub-' + m + '">' +
+      '<td class="mname">' + (modNames[m] || ('模块 ' + m)) + ' <small style="color:#8a97ab;font-weight:400">小计</small></td>' +
+      '<td data-f="subDays">—</td><td></td><td></td>' +
+      '<td data-f="subAmt" style="text-align:right">—</td><td></td><td></td>' +
+      '</tr>';
+  });
+  tb.innerHTML = html;
+}
+document.getElementById('itemsBody').addEventListener('input', function(e){
+  var t = e.target;
+  if(!t.dataset || t.dataset.f === undefined || t.dataset.i === undefined) return;
+  var i = +t.dataset.i, f = t.dataset.f, v = parseFloat(t.value);
+  if(f === 'name'){ items[i].name = t.value; }
+  else if(f === 'days'){ items[i].days = isNaN(v) ? 0 : v; }
+  else if(f === 'rate'){ items[i].rate = isNaN(v) ? 0 : v; if(autoRate) setAutoRate(false); }
+  calc();
+});
+document.getElementById('itemsBody').addEventListener('change', function(e){
+  var t = e.target;
+  if(!t.dataset || t.dataset.i === undefined) return;
+  var i = +t.dataset.i;
+  if(t.dataset.f === 'diff'){ items[i].diff = parseFloat(t.value) || 1; calc(); }
+  if(t.dataset.f === 'nec'){ items[i].nec = parseFloat(t.value) || 1; calc(); }
+  if(t.dataset.f === 'bill'){ items[i].bill = t.checked; renderItems(); calc(); }
+});
+document.getElementById('itemsBody').addEventListener('click', function(e){
+  var t = e.target;
+  if(t.dataset && t.dataset.act === 'del' && items.length > 1){
+    items.splice(+t.dataset.i, 1);
+    renderItems(); calc();
+  }
+});
+function addRow(){
+  var lastMod = items.length ? items[items.length-1].mod : 1;
+  items.push({mod:lastMod, name:'新子项', days:3, diff:1, rate:items.length ? items[items.length-1].rate : 3000, bill:true});
+  renderItems(); calc();
+}
+
+/* ---------- 主计算 ---------- */
+function calc(){
+  var d = mode==='A' ? num('days') : num('daysB');
+  if(d <= 0) d = 21.75;
+  var mult = mode==='A' ? num('mult') : num('multB');
+  if(mult <= 0) mult = 2.2;
+
+  /* STEP 1 参考 */
+  var refCost = mode==='A' ? num('salary') * (1 + num('ssc')) * (1 + num('mgmt')) : num('mcost');
+  var refDay = refCost / d;
+  var refRateRaw = refDay * mult;
+  var refRate = Math.round(refRateRaw);   /* 精确到元，不取整到百位——保证系数微调立刻反映到金额 */
+  document.getElementById('oMonth').innerHTML = fmt(refCost);
+  document.getElementById('oDay').innerHTML = fmt(refDay);
+  document.getElementById('oRate').innerHTML = fmt(refRateRaw);
+
+  /* 子项：单价自动跟随 + 金额 */
+  var rateInputs = document.querySelectorAll('#itemsBody input[data-f="rate"]');
+  if(autoRate){
+    items.forEach(function(it, i){
+      it.rate = refRate;
+      var inp = rateInputs[i];
+      if(inp && document.activeElement !== inp) inp.value = refRate;
+    });
+  }
+
+  var quote = 0, cost = 0, billedDays = 0, allDays = 0, billedCnt = 0, incCnt = 0, rateWeight = 0;
+  var archRaw = num('archRatio');
+  var archR = archRaw > 1 ? archRaw / 100 : archRaw;          /* 填 20 = 20%，填 0.2 也认 */
+  archR = Math.max(0, Math.min(0.4, archR));
+  var archBase = 0;
+  var necW = 0, necBase = 0;
+  var subDays = {}, subAmt = {}, subInc = {};
+  items.forEach(function(it, i){
+    var rawAmt = it.bill ? it.days * it.rate * it.diff * (it.nec === undefined ? 1 : it.nec) : 0;
+    var amt = rawAmt;   // 设计费额外计取，不从子项里拆
+    if(it.bill){ archBase += rawAmt; billedDays += it.days; billedCnt++; rateWeight += it.days * it.rate; necW += it.days * it.rate * (it.nec === undefined ? 1 : it.nec); necBase += it.days * it.rate; }
+    else { incCnt++; subInc[it.mod] = (subInc[it.mod] || 0) + it.days; }
+    allDays += it.days;
+    quote += amt;
+    cost += it.days * (it.rate / mult);
+    subDays[it.mod] = (subDays[it.mod] || 0) + it.days;
+    subAmt[it.mod] = (subAmt[it.mod] || 0) + amt;
+    var cell = document.querySelector('#itemsBody td[data-f="amt"][data-i="' + i + '"]');
+    if(cell){
+      cell.textContent = it.bill ? fmt(amt) : '已含';
+      cell.className = 'amtCell' + (it.bill ? '' : ' inc');
+    }
+  });
+  for(var m in subDays){
+    var subRow = document.getElementById('sub-' + m);
+    if(subRow){
+      var sd = Math.round(subDays[m]*10)/10;
+      var extra = subInc[m] ? ' <small style="color:#8a97ab;font-weight:400">+' + Math.round(subInc[m]*10)/10 + ' 已含</small>' : '';
+      subRow.querySelector('[data-f="subDays"]').innerHTML = sd + extra;
+      subRow.querySelector('[data-f="subAmt"]').textContent = fmt(subAmt[m]);
+    }
+  }
+  var avgRate = billedDays > 0 ? rateWeight / billedDays : 0;
+  var archFee = archBase * archR;
+  var subQuote = quote;
+  if(archFee > 0){ quote += archFee; }
+  var elArchBase = document.getElementById('archBase');
+  if(elArchBase){
+    elArchBase.textContent = fmt(archBase);
+    document.getElementById('archSub').textContent = fmt(subQuote);
+    document.getElementById('archFee').textContent = fmt(archFee);
+  }
+  document.getElementById('grandDesc').textContent = billedCnt + ' 条计费' + (incCnt ? ' + ' + incCnt + ' 条已含' : '');
+  document.getElementById('grandDays').innerHTML = Math.round(billedDays*10)/10 + (incCnt ? ' <small style="color:#8a97ab;font-weight:400">+' + Math.round((allDays-billedDays)*10)/10 + ' 已含</small>' : '');
+  document.getElementById('grandRate').textContent = billedDays > 0 ? '均价 ' + fmt(avgRate) : '—';
+  document.getElementById('grandAmt').innerHTML = fmt(subQuote) + (archFee > 0 ? ' <small style=&quot;color:#a8b4c5;font-weight:400&quot;>＋方案设计 ' + fmt(archFee) + '</small>' : '');
+
+  /* 参数 + RESULT */
+  var third = num('third');
+  var bargain = num('bargain');
+
+  /* 免费维护期成本：进内部成本、不进报价 */
+  var maintMd = num('maintDays') / 30 * num('maintPm');
+  var dayIn = avgRate / mult;
+  var maintCost = maintMd * dayIn;
+  cost += maintCost;
+
+  /* 报价取值 */
+  var buildCost = cost - maintCost;
+  var markup = (buildCost > 0 && quote > 0) ? quote / buildCost : 1 / 0.7;
+
+  /* 差旅费：进内部成本，按建设段加成率回收进报价（毛利不被摊薄、报价随之上涨） */
+  var travel = num('travel');
+  var travelQuote = travel * markup;
+  if(travel > 0){ quote += travelQuote; cost += travel; }
+  var selP = quote, selCost = cost;
+
+  var total = selP + third;
+  var first = selP * (1 + bargain) + third;
+  var gp = selP - selCost;
+  var gm = selP > 0 ? gp / selP : 0;
+  var floor = selCost / 0.7;
+  var cut10 = selP * 0.9;
+
+  document.getElementById('rQuoteK').textContent = '建议报价（服务费，不含第三方）';
+  document.getElementById('rQuote').innerHTML = fmt(selP) + ' <small>= ' + billedCnt + ' 条计费子项 · ' + (Math.round(billedDays*10)/10) + ' 人天 · 均价 ' + fmt(avgRate) + (archFee > 0 ? ' ＋方案设计 ' + fmt(archFee) : '') + (travel > 0 ? ' ＋差旅回收 ' + fmt(travelQuote) : '') + '</small>';
+  document.getElementById('rTotal').innerHTML = fmt(total);
+  document.getElementById('rFirst').innerHTML = fmt(first);
+  var avgNec = necBase > 0 ? necW / necBase : 1;
+  var necTxt = avgNec >= 1.05 ? '刚需' : (avgNec >= 0.95 ? '强需求' : (avgNec >= 0.8 ? '一般' : '弱需求'));
+  document.getElementById('rNec').innerHTML = avgNec.toFixed(2) + ' <small>' + necTxt + '（按子项收入加权）</small>';
+
+  /* 可砍空间（按当前档） */
+  var firstSvc = selP * (1 + bargain);
+  var cutAmt = firstSvc - floor;
+  var cutPct = firstSvc > 0 ? cutAmt / firstSvc * 100 : 0;
+  document.getElementById('rCut').innerHTML = cutAmt > 0 ? fmt(cutAmt) + ' <small>最多可让 ' + Math.floor(cutPct) + '%</small>' : '¥0 <small>已无让步空间</small>';
+
+  document.getElementById('rCost').innerHTML = fmt(selCost);
+  document.getElementById('rMaint').innerHTML = fmt(maintMd * dayIn) + ' <small>' + (Math.round(maintMd*10)/10) + ' 人天</small>';
+  document.getElementById('rTravel').innerHTML = travel > 0 ? fmt(travel) + ' <small>→ ' + fmt(travelQuote) + ' 回收进报价</small>' : '<small>未计（0）</small>';
+  document.getElementById('rArch').innerHTML = archFee > 0 ? fmt(archFee) + ' <small>占比 ' + Math.round(archR*100) + '%</small>' : '<small>未单列（0）</small>';
+  document.getElementById('rGp').innerHTML = fmt(gp);
+  document.getElementById('rGm').innerHTML = (gm*100).toFixed(1) + '%';
+  document.getElementById('rFloor').innerHTML = fmt(floor);
+
+  /* 校验与判断（按当前选中档）：[图标, 样式, 文案] */
+  var checks = [];
+  var okCost = selP >= selCost * 1.5;
+  checks.push(okCost ? ['✓','ok','成本线：通过（建议报价 ' + fmt(selP) + ' ≥ 含维护内部成本 × 1.5 = ' + fmt(selCost*1.5) + '，对应毛利 ≥ 33%）']
+                     : ['✗','bad','成本线：未过（建议报价 ' + fmt(selP) + ' < 含维护内部成本 × 1.5 = ' + fmt(selCost*1.5) + '，报价压得太薄）']);
+  var okRate = avgRate >= 2500 && avgRate <= 4000;
+  var rateMsg = '市场线：加权均价 ' + fmt(avgRate) + '/人天 ' + (okRate ? '落在' : '偏离') + '常规行情 2,500~4,000';
+  if(avgRate > 4000) rateMsg += '——单价偏高，客户审计可能质疑人天数';
+  if(avgRate < 2500) rateMsg += '——低于 2,500 基本是亏本或人天数虚报';
+  checks.push(okRate ? ['✓','ok',rateMsg] : ['✗','bad',rateMsg]);
+  var gmCut = cut10 > 0 ? (cut10 - selCost) / cut10 : 0;
+  var okCut = gmCut >= 0.30;
+  checks.push(okCut ? ['✓','ok','谈判线：砍 10%（' + fmt(cut10) + '）后毛利率 ' + (gmCut*100).toFixed(1) + '% 仍 ≥ 30%，可接']
+                    : ['✗','bad','谈判线：砍 10%（' + fmt(cut10) + '）后毛利率 ' + (gmCut*100).toFixed(1) + '%，低于 30% 红线，让步应改为裁范围而不是降价']);
+  checks.push(cutAmt > 0
+    ? ['◆','info','砍价阶梯（本档）：首报价 ' + fmt(first) + '（含第三方）→ 目标价 ' + fmt(selP) + ' → 毛利 30% 底线 ' + fmt(floor + third) + '；服务费最多可让 ' + fmt(cutAmt) + '（' + Math.floor(cutPct) + '%），再低就裁范围']
+    : ['✗','bad','砍价阶梯（本档）：首报价 ' + fmt(firstSvc) + ' 已触及/低于毛利 30% 底线 ' + fmt(floor) + '，没有让步空间，只能裁范围']);
+  var okGm = gm >= 0.30;
+  checks.push(okGm ? ['✓','ok','毛利率 ' + (gm*100).toFixed(1) + '%（目标 ' + (num('gm')*100).toFixed(1) + '%，红线 30%）']
+                   : ['✗','bad','毛利率 ' + (gm*100).toFixed(1) + '%，低于 30% 红线']);
+
+  /* 预算线（客户财力） */
+  var budget = num('budget');
+  if(budget > 0){
+    var pct = total / budget;
+    if(pct <= 0.75){
+      checks.push(['✓','ok','预算线：通过（含第三方总价 ' + fmt(total) + ' 占客户预算 ' + fmt(budget) + ' 的 ' + (pct*100).toFixed(0) + '%，余地充足）']);
+    } else if(pct <= 1){
+      checks.push(['△','warn','预算线：贴线（总价 ' + fmt(total) + ' 占预算 ' + (pct*100).toFixed(0) + '%），谈判空间小——守价、让付款节奏，不让价']);
+    } else {
+      checks.push(['✗','bad','预算线：超预算（总价 ' + fmt(total) + ' > 预算 ' + fmt(budget) + '，差 ' + fmt(total - budget) + '）——裁范围或分期，不建议直接降价']);
+    }
+  }
+
+  /* 客户规模 → 财力档（自动判） */
+  var rev = num('rev');            /* 万元 */
+  var hc = num('headcount');
+  var scaleTxt, finTone;
+  if(rev >= 100000){ scaleTxt = '超大型（营收 10 亿+' + (hc > 0 ? '、' + hc + ' 人' : '') + '）'; finTone = 'rich'; }
+  else if(rev >= 20000){ scaleTxt = '大型（营收 2~10 亿' + (hc > 0 ? '、' + hc + ' 人' : '') + '）'; finTone = 'rich'; }
+  else if(rev >= 5000){ scaleTxt = '中型（营收 5000 万~2 亿' + (hc > 0 ? '、' + hc + ' 人' : '') + '）'; finTone = 'normal'; }
+  else if(rev >= 1000){ scaleTxt = '小型（营收 1000 万~5000 万' + (hc > 0 ? '、' + hc + ' 人' : '') + '）'; finTone = 'normal'; }
+  else { scaleTxt = '微型（营收 <1000 万' + (hc > 0 ? '、' + hc + ' 人' : '') + '）'; finTone = 'tight'; }
+
+  /* 规模线：报价占客户年营收比例 */
+  if(rev > 0){
+    var ratio = total / (rev * 10000) * 100;
+    if(ratio <= 0.3){
+      checks.push(['✓','ok','规模线：总价占客户年营收 ' + ratio.toFixed(2) + '%，' + scaleTxt + ' 客户属轻量投入，决策链短']);
+    } else if(ratio <= 1){
+      checks.push(['✓','ok','规模线：总价占客户年营收 ' + ratio.toFixed(2) + '%，属常规信息化投入水平']);
+    } else if(ratio <= 3){
+      checks.push(['△','warn','规模线：总价占客户年营收 ' + ratio.toFixed(2) + '%，偏高——要走高层审批，报价材料须突出回本测算与 ROI']);
+    } else {
+      checks.push(['✗','bad','规模线：总价占客户年营收 ' + ratio.toFixed(2) + '%，超出常规信息化投入——大概率被砍预算，建议分期或降到标准档']);
+    }
+  }
+
+  /* 定价策略（必要性加权 × 规模财力 × 预算） */
+  var strat = '定价策略：方案必要性加权 ' + avgNec.toFixed(2) + '（' + necTxt + '）';
+  if(avgNec >= 1.05)      strat += '——刚性子项为主：可顶价，砍价让范围不让价';
+  else if(avgNec >= 0.95) strat += '——按首报价谈，余量 10~15% 内让步，守住毛利 30% 底线';
+  else if(avgNec >= 0.8)  strat += '——按建议报价谈，弱化溢价、突出回本周期';
+  else                    strat += '——控总价贴近预算下限，切试点/首期降低决策门槛';
+  var finTxt = {
+    rich: '客户' + scaleTxt + '，一期投入对其属常规预算：重点谈标杆价值与二期扩容，付款节奏可从容',
+    normal: '客户' + scaleTxt + '：突出回本周期与部门级 ROI，常规 30/40/30 分期付款，首报价留标准余量',
+    tight: '客户' + scaleTxt + '，预算敏感：控总价贴近预算下限，切试点降低门槛，防坏账提高首期比例、加密验收节点'
+  }[finTone];
+  strat += '；' + finTxt + '。';
+  if(budget > 0 && total > budget) strat += '当前已超客户预算，优先裁范围或分期，不建议直接降价。';
+  else if(budget > 0 && total <= budget * 0.75 && avgNec >= 1.05) strat += '预算有余地且刚性子项为主，可尝试上浮 5~10%。';
+  checks.push(['◆','info',strat]);
+
+  /* 客户报价接受度（加权可解释模型，公式见卡片与页脚口径说明） */
+  var accW = { budget: budget > 0 ? 0.35 : 0, scale: rev > 0 ? 0.30 : 0, price: 0.20, nec: 0.15 };
+  var accWS = accW.budget + accW.scale + accW.price + accW.nec;
+  var accBudget = budget > 0 ? Math.min(1, budget / (total * 1.1)) : 0;
+  var accRatio = rev > 0 ? total / (rev * 10000) * 100 : 0;
+  var accScale = rev > 0 ? Math.max(0.15, Math.min(1, 1 - 0.22 * Math.max(0, accRatio - 0.3))) : 0;
+  var accPrice = Math.max(0.4, Math.min(1, (4000 - avgRate) / 1500));
+  var accNec = Math.max(0.3, Math.min(1, avgNec / 1.15));
+  var accScore = accWS > 0 ? (accW.budget*accBudget + accW.scale*accScale + accW.price*accPrice + accW.nec*accNec) / accWS : 0;
+  document.getElementById('accVal').textContent = Math.round(accScore*100) + '%';
+  var accTagEl = document.getElementById('accTag');
+  var accTxt = accScore >= 0.85 ? ['极易接受','价格阻力很小，谈判重点放在价值、标杆与二期扩容'] :
+               accScore >= 0.70 ? ['较易接受','正常推进，守住标准档议价余量即可'] :
+               accScore >= 0.55 ? ['需谈判','准备裁范围或分期方案，必要时降档'] :
+                                 ['阻力较大','建议降档、分期或先做小范围试点降低决策门槛'];
+  accTagEl.textContent = accTxt[0];
+  accTagEl.className = 'acc-tag' + (accScore >= 0.70 ? '' : (accScore >= 0.55 ? ' warn' : ' bad'));
+  var accMiss = (budget <= 0 ? '未填客户预算' : '') + (rev <= 0 ? (budget <= 0 ? '、' : '') + '未填年营收' : '');
+  document.getElementById('accHint').textContent = accTxt[1] + (accMiss ? '（' + accMiss + '，已按剩余项归一）' : '');
+  [['A', accBudget], ['B', accScale], ['C', accPrice], ['D', accNec]].forEach(function(p){
+    document.getElementById('acc' + p[0]).textContent = Math.round(p[1]*100) + '%';
+    document.getElementById('acc' + p[0] + 'b').style.width = (p[1]*100).toFixed(0) + '%';
+  });
+
+  var html = '';
+  checks.forEach(function(c){
+    html += '<div class="chip ' + c[1] + '">' + c[0] + ' ' + c[2] + '</div>';
+  });
+  document.getElementById('checks').innerHTML = html;
+
+  save();
+}
+
+/* ---------- 本机自动保存 / 恢复 ---------- */
+function stateObj(){
+  var vals = {};
+  savedIds.forEach(function(id){ vals[id] = document.getElementById(id).value; });
+  return {mode:mode, autoRate:autoRate, selTier:selTier, items:items, tiers:tiers, vals:vals};
+}
+var HTTP_VER = 0, httpTimer = null, httpLastLocal = 0, httpApplying = false;
+
+function save(){
+  try{ localStorage.setItem(STORE, JSON.stringify(stateObj())); }catch(e){}
+  cloudPush();
+  if(!cloudDB){ httpLastLocal = Date.now(); httpPush(); }
+}
+
+function badge(txt, on){
+  var el = document.getElementById('cloudBadge');
+  if(!el) return;
+  el.className = 'syncBadge' + (on === false ? ' off' : '');
+  el.innerHTML = '<i></i>' + txt;
+}
+
+function httpPull(){
+  fetch('api/state', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    if(!d || typeof d.ver !== 'number') return;
+    if(d.ver === HTTP_VER) return;
+    if(d.ver === 0 || !d.state){ HTTP_VER = d.ver; badge('协作已连接 · 等你保存'); return; }
+    if(Date.now() - httpLastLocal < 3000) return;
+    HTTP_VER = d.ver;
+    httpApplying = true;
+    applyState(d.state);
+    applyModeUI(); renderItems(); calc();
+    httpApplying = false;
+    badge('协作中 · 版本 ' + d.ver);
+  }).catch(function(){ badge('本机保存 · 可用链接分享版本', false); });
+}
+
+var httpReady = false;
+function httpPush(){
+  if(httpApplying || !httpReady) return;
+  clearTimeout(httpTimer);
+  httpTimer = setTimeout(function(){
+    fetch('api/state', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({state: stateObj(), baseVer: HTTP_VER})
+    }).then(function(r){
+      if(r.status === 409){ badge('有人先改了，正在拉最新版本…', false); httpPull(); return null; }
+      return r.json();
+    }).then(function(d){
+      if(d && typeof d.ver === 'number'){ HTTP_VER = d.ver; badge('协作中 · 版本 ' + d.ver); }
+    }).catch(function(){ badge('同步失败（改动已存本机）', false); });
+  }, 700);
+}
+function applyState(s){
+  if(!s || !s.items) return false;
+  mode = s.mode === 'B' ? 'B' : 'A';
+  autoRate = s.autoRate !== false;
+  items = s.items;
+  if(s.tiers) tiers = s.tiers;
+  if(typeof s.selTier === 'number') selTier = s.selTier;
+  savedIds.forEach(function(id){ if(s.vals && s.vals[id] !== undefined) document.getElementById(id).value = s.vals[id]; });
+  return true;
+}
+function restore(){
+  try{ return applyState(JSON.parse(localStorage.getItem(STORE))); }catch(e){ return false; }
+}
+function loadHash(){
+  var m = location.hash.match(/[#&]d=([^&]+)/);
+  if(!m) return false;
+  try{ return applyState(JSON.parse(decodeURIComponent(atob(decodeURIComponent(m[1]))))); }catch(e){ return false; }
+}
+
+/* ---------- 按钮 ---------- */
+document.getElementById('shareBtn').onclick=function(){
+  var payload = stateObj();
+  var code = btoa(encodeURIComponent(JSON.stringify(payload)));
+  var url = location.origin + location.pathname + '#d=' + encodeURIComponent(code);
+  if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ alert('链接已复制，发给同事打开就能看到你这版数据。'); }, function(){ prompt('复制这个链接：', url); }); }
+  else { prompt('复制这个链接：', url); }
+};
+
+document.getElementById('presetBtn').onclick = function(){
+  items = JSON.parse(JSON.stringify(defaultItems));
+  tiers = JSON.parse(JSON.stringify(defaultTiers));
+  selTier = 0;
+  setAutoRate(true);
+  document.getElementById('salary').value = '14285';
+  document.getElementById('ssc').value = '0.5';
+  document.getElementById('mgmt').value = '0.4';
+  document.getElementById('mult').value = '2.2';
+  document.getElementById('mcost').value = '30000';
+  document.getElementById('multB').value = '2.2';
+  document.getElementById('gm').value = '0.545';
+  document.getElementById('third').value = '0';
+  document.getElementById('travel').value = '0';
+  document.getElementById('archRatio').value = '20';
+  document.getElementById('bargain').value = '0';
+  document.getElementById('maintDays').value = '30';
+  document.getElementById('maintPm').value = '3';
+  document.getElementById('budget').value = '300000';
+  document.getElementById('rev').value = '5000';
+  document.getElementById('headcount').value = '100';
+  renderItems(); calc();
+};
+document.getElementById('resetBtn').onclick = function(){
+  if(confirm('恢复默认模板数值？当前改动将清除。')){
+    try{ localStorage.removeItem(STORE); }catch(e){}
+    location.reload();
+  }
+};
+
+/* ---------- 启动 ---------- */
+if(!loadHash()){ if(!restore()){ /* 默认值已在 HTML 里 */ } }
+applyModeUI();
+renderItems();
+calc();
+
+/* 首屏先与服务端对齐，避免新人打开时把别人的版本覆盖掉 */
+(function bootSync(){
+  fetch('api/state', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    if(d && typeof d.ver === 'number' && d.state){
+      HTTP_VER = d.ver;
+      applyState(d.state);
+      applyModeUI(); renderItems(); calc();
+      badge('协作中 · 版本 ' + d.ver);
+      httpReady = true;
+    } else {
+      HTTP_VER = (d && d.ver) || 0;
+      httpReady = true;
+      httpPush();
+      badge('协作已连接 · 等待保存');
+    }
+    setInterval(httpPull, 2500);
+  }).catch(function(){
+    httpReady = true;
+    badge('本机保存 · 可用链接分享版本', false);
+  });
+})();
+
+/* ---------- 云端共享（资料库页面数据库 · 多端同一份数值） ---------- */
+var DB_ID = 'OmczzZOhW0DAmCIm9XHfpI';
+var REC_NAME = '养心殿融合方案一期测算';
+var cloudDB = (window.__SMART_PAGE__ && window.__SMART_PAGE__.database) || null;
+var cloudRecId = '', cloudStamp = '', cloudTimer = null, cloudBusy = false;
+
+function cloudBadge(on, txt){
+  var el = document.getElementById('cloudBadge');
+  if(!el) return;
+  el.className = 'syncBadge' + (on ? '' : ' off');
+  el.innerHTML = '<i></i>' + (txt || (on ? '云端共享中' : '连接中'));
+}
+function cellText(v){
+  if(v === null || v === undefined) return '';
+  if(typeof v === 'string') return v;
+  if(typeof v === 'object' && v.text !== undefined) return String(v.text);
+  return String(v);
+}
+function cloudPush(){
+  if(!cloudDB || cloudBusy) return;
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(function(){
+    var ts = String(Date.now());
+    var props = { '名称': {text: REC_NAME}, '数据': {text: JSON.stringify(stateObj())}, '更新': {text: ts} };
+    if(!cloudRecId){
+      cloudDB.addRecord({databaseId: DB_ID, properties: props}).then(function(r){
+        var rec = (r && (r.result || r)) || {};
+        cloudRecId = rec._id || rec.id || '';
+        cloudStamp = ts; cloudBadge(true, '已保存到云端');
+      }).catch(function(){ cloudBadge(false, '云端保存失败（本地已存）'); });
+    } else {
+      cloudDB.updateRecord({databaseId: DB_ID, recordId: cloudRecId, properties: props}).then(function(){
+        cloudStamp = ts; cloudBadge(true, '已保存到云端 ' + new Date().toLocaleTimeString('zh-CN', {hour12:false}));
+      }).catch(function(){ cloudBadge(false, '云端保存失败（本地已存）'); });
+    }
+  }, 700);
+}
+function cloudPull(init){
+  if(!cloudDB) return;
+  cloudDB.query({databaseId: DB_ID, pageSize: 5}).then(function(r){
+    var recs = (r && (r.results || r.records)) || [];
+    if(!recs.length){
+      cloudBadge(true, '云端共享中（本端为初始数据）');
+      if(init) cloudPush();
+      return;
+    }
+    var rec = null;
+    for(var _i=0; _i<recs.length; _i++){
+      if(cellText(recs[_i]['名称']) === REC_NAME){ rec = recs[_i]; break; }
+    }
+    if(!rec){
+      cloudBadge(true, '云端共享中（本端为初始数据）');
+      if(init) cloudPush();
+      return;
+    }
+    var stamp = cellText(rec['更新']);
+    if(!init && stamp && stamp === cloudStamp) return;
+    var raw = cellText(rec['数据']);
+    var s = null;
+    try{ s = JSON.parse(raw); }catch(e){ s = null; }
+    if(!s || !s.items) return;
+    cloudRecId = rec._id || rec.id || cloudRecId;
+    cloudStamp = stamp || '';
+    if(init){
+      /* 首次进入以云端为准（云端有数据就覆盖本地） */
+      if(applyState(s)){ applyModeUI(); renderItems(); calc(); }
+      cloudBadge(true, '云端共享中 · 已加载团队数据');
+    } else {
+      cloudBusy = true;
+      if(applyState(s)){ applyModeUI(); renderItems(); calc(); }
+      cloudBusy = false;
+      cloudBadge(true, '已同步 ' + new Date().toLocaleTimeString('zh-CN', {hour12:false}));
+    }
+  }).catch(function(){ cloudBadge(false, '云端读取失败（本机可用）'); });
+}
+function initCloud(){
+  if(!cloudDB){ cloudBadge(false, '连接中（线上发布后自动多端共享）'); return; }
+  cloudBadge(true, '云端连接中…');
+  cloudPull(true);
+  if(typeof cloudDB.onUpdated === 'function'){
+    cloudDB.onUpdated(function(){ if(!cloudBusy) cloudPull(false); });
+  }
+}
+initCloud();
+
+/* 公式溯源浮层：点击切换，点外部关闭，hover 也可显示 */
+(function(){
+  var btn = document.getElementById('fxBtn'), pop = document.getElementById('fxPop');
+  if(!btn || !pop) return;
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    pop.classList.toggle('on');
+  });
+  document.addEventListener('click', function(e){
+    if(pop.classList.contains('on') && !pop.contains(e.target) && e.target !== btn) pop.classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>
